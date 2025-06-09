@@ -233,13 +233,14 @@ class CompetitionCommand(private val competitOre: CompetitOre) : BaseCommand() {
             if (team.members.size == team.event.teamSize) {
                 throw CompetitOreException("Your team is already full.")
             }
+            // TODO change this!
             val targetPlayer =
-                competitOre.server.getPlayer(target) ?: throw CompetitOreException("Player $target is offline.")
+                competitOre.server.getPlayer(target) ?: throw CompetitOreException("Player $target is offline.") // 
             if (competitOre.database.getActiveTeamOf(targetPlayer.uniqueId) != null) {
                 throw CompetitOreException("User $target is already a member of a team.")
             }
             withConfirmation(targetPlayer, "an invite") {
-                // NOTE!!! same as leave, tis is to refresh the Team
+                // NOTE!!! same as leave, this is to refresh the Team
                 val team = competitOre.database.getTeam(team.id)
                     ?: throw CompetitOreException("Invalid team ID. (How did this happen?)")
                 if (team.members.size == team.event.teamSize) {
