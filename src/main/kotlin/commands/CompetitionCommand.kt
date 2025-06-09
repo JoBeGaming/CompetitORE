@@ -90,6 +90,15 @@ class CompetitionCommand(private val competitOre: CompetitOre) : BaseCommand() {
         player.sendCompetition("You have been teleported to your competition plot.")
     }
 
+    @Subcommand("h")
+    @CommandPermission("competition.home")
+    fun h(player: Player, team: entity.Team) {
+        team.getPlot(competitOre).getCenter { center ->
+            player.teleport(BukkitUtil.adapt(center), PlayerTeleportEvent.TeleportCause.COMMAND)
+        }
+        player.sendCompetition("You have been teleported to your competition plot.")
+    }
+
     @Subcommand("view|visit")
     @CommandCompletion("@competitors")
     @CommandPermission("competition.view")
