@@ -4,7 +4,6 @@ import co.aikar.commands.PaperCommandManager
 import co.aikar.commands.RegisteredCommand
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
-import com.onarandombox.MultiverseCore.MultiverseCore
 import com.plotsquared.bukkit.util.BukkitSetupUtils
 import com.plotsquared.core.PlotAPI
 import com.plotsquared.core.PlotSquared
@@ -31,6 +30,8 @@ import net.luckperms.api.LuckPermsProvider
 import org.bukkit.GameMode
 import org.bukkit.GameRule
 import org.bukkit.plugin.java.JavaPlugin
+import org.mvplugins.multiverse.core.MultiverseCoreApi
+import org.mvplugins.multiverse.core.world.WorldManager
 import java.io.File
 import java.time.LocalDateTime
 import java.util.logging.Level
@@ -47,7 +48,7 @@ class CompetitOre : JavaPlugin() {
     )
     var activeEvent: Event? = null
     lateinit var luckPerms: LuckPerms
-    lateinit var core: MultiverseCore
+    lateinit var core: WorldManager
 
     override fun onEnable() {
         luckPerms = LuckPermsProvider.get()
@@ -70,7 +71,7 @@ class CompetitOre : JavaPlugin() {
         }
         luckPerms.contextManager.registerCalculator(CompetitoreCalculator(this))
         activeEvent = database.getActiveEvent()
-        core = server.pluginManager.getPlugin("Multiverse-Core") as MultiverseCore
+        core = MultiverseCoreApi.get().worldManager
     }
 
     override fun onDisable() {
@@ -85,7 +86,7 @@ class CompetitOre : JavaPlugin() {
         server.worlds.forEach {
             if (it.name.startsWith("competition_")) {
                 it.players.forEach { player -> player.teleport(server.getWorld("world")!!.spawnLocation) }
-                core.mvWorldManager.removeWorldFromConfig(it.name)
+                core.removeWorld(it.name)
                 plotApi.plotSquared.plotAreaManager.removeWorld(it.name)
             }
         }
@@ -171,7 +172,9 @@ class CompetitOre : JavaPlugin() {
                     }
                 }
             }
-            core.mvWorldManager.getMVWorld(eventWorld).setGameMode(GameMode.CREATIVE)
+            core.getWorld(eventWorld).peek {
+                it.setGameMode(GameMode.CREATIVE)
+            }
             eventWorld.time = 6000L
         }, 300L)
     }

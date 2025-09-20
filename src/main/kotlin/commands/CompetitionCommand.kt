@@ -81,7 +81,8 @@ class CompetitionCommand(private val competitOre: CompetitOre) : BaseCommand() {
         state.onConfirm()
     }
 
-    @Subcommand("home")
+    @Subcommand("home|h")
+    @CommandAlias("ch")
     @CommandPermission("competition.home")
     fun home(player: Player, team: entity.Team) {
         team.getPlot(competitOre).getCenter { center ->

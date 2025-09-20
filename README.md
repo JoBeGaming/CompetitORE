@@ -4,21 +4,21 @@ ORE's competition management plugin.
 
 ## Full Command Usage
 
-| Command | Description |
-| --- | --- |
-| `/comp cancel` | Cancel a confirmation item |
-| `/comp confirm` | Confirm a confirmation item |
-| `/comp enter` | Enter the competition |
-| `/comp event` | [Manage the competition](#event-management) |
-| `/comp home` | Teleports you to your competition plot |
-| `/comp info` | Get the current event information, or time of next event (Default command)|
-| `/comp leave` | Leave the competition |
-| `/comp list (finished\|unfinished)?` | List competitor plots, finished, unfinished, or both |
-| `/comp reload` | Reload plugin |
-| `/comp team (add\|finish\|unfinish\|` | [Manage your team and submission](#team) |
-| `/comp time` | View the time left in the competition |
-| `/comp version` | Return plugin version |
-| `/comp view [competitor\|?,?]` | Visit a competitors plot, or a plot with coordinates separated by `,` |
+| Command                               | Description                                                                |
+|---------------------------------------|----------------------------------------------------------------------------|
+| `/comp cancel`                        | Cancel a confirmation item                                                 |
+| `/comp confirm`                       | Confirm a confirmation item                                                |
+| `/comp enter`                         | Enter the competition                                                      |
+| `/comp event`                         | [Manage the competition](#event-management)                                |
+| `/comp (home\|h)` or `/ch`            | Teleports you to your competition plot |
+| `/comp info`                          | Get the current event information, or time of next event (Default command) |
+| `/comp leave`                         | Leave the competition                                                      |
+| `/comp list (finished\|unfinished)?`  | List competitor plots, finished, unfinished, or both                       |
+| `/comp reload`                        | Reload plugin                                                              |
+| `/comp team (add\|finish\|unfinish\|` | [Manage your team and submission](#team)                                   |
+| `/comp time`                          | View the time left in the competition                                      |
+| `/comp version`                       | Return plugin version                                                      |
+| `/comp view [competitor\|?,?]`        | Visit a competitors plot, or a plot with coordinates separated by `,`      |
 
 ### Team
 

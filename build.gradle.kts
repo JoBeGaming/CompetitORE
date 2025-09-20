@@ -41,9 +41,9 @@ dependencies {
     implementation(group = "org.mariadb.jdbc", name = "mariadb-java-client", version = "3.5.1")
     implementation(group = "com.fasterxml.jackson.module", name = "jackson-module-kotlin", version = "2.11.0")
 
-    compileOnly(group = "com.onarandombox.multiversecore", name = "Multiverse-Core", version = "4.3.1")
+    compileOnly(group = "org.mvplugins.multiverse.core", name = "multiverse-core", version = "5.0.0-SNAPSHOT")
     compileOnly(group = "net.luckperms", name = "api", version = "5.2")
-    compileOnly(group = "com.comphenix.protocol", name = "ProtocolLib", version = "4.5.0")
+    compileOnly(group = "net.dmulloy2", name = "ProtocolLib", version = "5.4.0")
     compileOnly(group = "org.spigotmc", name = "spigot-api", version = "1.16.2-R0.1-SNAPSHOT")
     compileOnly(group = "com.sk89q.worldedit", name = "worldedit-bukkit", version = "7.2.0-SNAPSHOT")
 }
